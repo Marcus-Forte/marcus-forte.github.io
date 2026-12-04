@@ -50,6 +50,17 @@ const buildProjectBlock = (
     });
   }
 
+  if (project.demo) {
+    lines.push({ text: "Live demo", color: "#f0f6fc", bold: true, fontSize: 10, margin: [0, 6, 0, 4] });
+    lines.push({
+      text: [
+        { text: String(project.demo.label), link: String(project.demo.url), color: "#58a6ff" },
+        ` — ${String(project.demo.url)}`,
+      ],
+      margin: [0, 0, 0, 6],
+    });
+  }
+
   const skillNames = (project.skills ?? []).map((skillId: string) => skillsById.get(skillId) ?? skillId);
   if (skillNames.length > 0) {
     lines.push({ text: `Skills: ${skillNames.join(" • ")}`, color: "#c9d1d9", fontSize: 9 });

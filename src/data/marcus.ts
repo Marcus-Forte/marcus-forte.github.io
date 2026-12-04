@@ -349,6 +349,7 @@ const personalProjects: CurriculumVitae<MarcusSkillId>["personalProjects"] = [
       "Never loses a point: map streaming uses resumable, Kafka-like offsets, so a slow or reconnecting viewer catches up with no gaps or duplicates and never slows the SLAM.",
       "Test it without a robot: a MuJoCo simulator flies a virtual Livox Mid360 through YAML-drawn rooms and records ground truth to measure drift, and recordings replay offline for benchmarks.",
       "See it instantly: a live Python 3D viewer and a browser viewer that opens maps of about 10 million points.",
+      "Live in your browser: the whole SLAM is compiled to WebAssembly and runs in a Web Worker on your own device. Real Livox Mid360 recordings stream in and the 3D map builds as they download, matching the native build to within about a millimetre over the indoor loop.",
     ],
     skills: [
       "c",
@@ -369,6 +370,12 @@ const personalProjects: CurriculumVitae<MarcusSkillId>["personalProjects"] = [
       { name: "moptim", url: "https://github.com/Marcus-Forte/moptim", description: "Non-linear least-squares optimization library" },
       { name: "msensor", url: "https://github.com/Marcus-Forte/msensor", description: "gRPC sensor server, recorder and playback" },
     ],
+    demo: {
+      url: "https://slam.facanhaforte.com",
+      label: "Try it in your browser",
+      description:
+        "mslam compiled to WebAssembly, running live in a Web Worker in your browser. Pick a recording and watch the 3D map build as the data streams in.",
+    },
     videoEmbedUrl: "https://youtu.be/pNyCSCTfC2A",
     images: ["/portscan.jpg"],
   },

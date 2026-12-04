@@ -71,7 +71,7 @@ if (!project) {
     {project.period && <p class="subtitle">{project.period}</p>}
   </section>
 
-  <section class="skills-section">
+  <section class="skills-section project-block">
     <h2>Description</h2>
     <p set:html={textToHtmlBreaks(project.description)} />
     {
@@ -90,7 +90,7 @@ if (!project) {
 
   {
     project.demo && (
-      <section class="skills-section">
+      <section class="skills-section project-block">
         <a class="btn" href={project.demo.url} target="_blank" rel="noopener">
           {project.demo.label}
         </a>
@@ -101,7 +101,7 @@ if (!project) {
 
   {
     (project.repositories?.length ?? 0) > 0 && (
-      <section class="skills-section">
+      <section class="skills-section project-block">
         <h2>Repositories</h2>
         <ul class="project-repos" aria-label={`Source repositories of ${project.title}`}>
           {project.repositories?.map((repo) => (
@@ -119,7 +119,7 @@ if (!project) {
 
   {
     videoEmbedUrl && (
-      <section class="skills-section">
+      <section class="skills-section project-block">
         <h2>Video</h2>
         <div class="project-video-wrap">
           <iframe
@@ -137,7 +137,7 @@ if (!project) {
 
   {
     gifUrl && (
-      <section class="skills-section">
+      <section class="skills-section project-block">
         <h2>GIF</h2>
         <figure class="project-image-card project-image-clickable">
           <button
@@ -155,7 +155,7 @@ if (!project) {
     )
   }
 
-  <section class="skills-section">
+  <section class="skills-section project-block">
     <h2>Skills</h2>
     <ul class="skill-tags project-skill-list" aria-label="Project skills">
       {
@@ -169,7 +169,7 @@ if (!project) {
 
   {
     (project.images ?? []).length > 0 && (
-      <section class="skills-section">
+      <section class="skills-section project-block">
         <h2>Images</h2>
         <div class="project-image-grid">
           {(project.images ?? []).map((imageSrc, index) => (

@@ -699,6 +699,11 @@ h3 {
   padding: 3.5rem 0;
 }
 
+/* Tighter vertical rhythm for personal project detail pages */
+.project-block {
+  padding: 1.75rem 0;
+}
+
 .skill-cloud {
   margin-top: 1.25rem;
 }

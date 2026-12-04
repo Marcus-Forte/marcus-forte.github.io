@@ -374,7 +374,7 @@ const personalProjects: CurriculumVitae<MarcusSkillId>["personalProjects"] = [
       url: "https://slam.facanhaforte.com",
       label: "Try it in your browser",
       description:
-        "mslam compiled to WebAssembly, running live in a Web Worker in your browser. Pick a recording and watch the 3D map build as the data streams in.",
+        "Yes, mslam works in your browser. Follow the link above to 'run' it live!",
     },
     videoEmbedUrl: "https://youtu.be/pNyCSCTfC2A",
     images: ["/portscan.jpg"],

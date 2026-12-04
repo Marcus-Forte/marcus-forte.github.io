@@ -39,17 +39,6 @@ const buildProjectBlock = (
     lines.push({ ul: project.responsabilities.map((item: unknown) => htmlToPlainText(item)), margin: [0, 0, 0, 6] });
   }
 
-  if ((project.repositories?.length ?? 0) > 0) {
-    lines.push({ text: "Repositories", color: "#f0f6fc", bold: true, fontSize: 10, margin: [0, 6, 0, 4] });
-    lines.push({
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ul: project.repositories.map((repo: any) => ({
-        text: [{ text: String(repo.name), link: String(repo.url), color: "#58a6ff" }, ` — ${String(repo.url)}`],
-      })),
-      margin: [0, 0, 0, 6],
-    });
-  }
-
   if (project.demo) {
     lines.push({ text: "Live demo", color: "#f0f6fc", bold: true, fontSize: 10, margin: [0, 6, 0, 4] });
     lines.push({
@@ -57,6 +46,17 @@ const buildProjectBlock = (
         { text: String(project.demo.label), link: String(project.demo.url), color: "#58a6ff" },
         ` — ${String(project.demo.url)}`,
       ],
+      margin: [0, 0, 0, 6],
+    });
+  }
+
+  if ((project.repositories?.length ?? 0) > 0) {
+    lines.push({ text: "Repositories", color: "#f0f6fc", bold: true, fontSize: 10, margin: [0, 6, 0, 4] });
+    lines.push({
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      ul: project.repositories.map((repo: any) => ({
+        text: [{ text: String(repo.name), link: String(repo.url), color: "#58a6ff" }, ` — ${String(repo.url)}`],
+      })),
       margin: [0, 0, 0, 6],
     });
   }

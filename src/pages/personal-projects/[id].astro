@@ -71,17 +71,6 @@ if (!project) {
     {project.period && <p class="subtitle">{project.period}</p>}
   </section>
 
-  {
-    project.demo && (
-      <section class="skills-section">
-        <a class="btn" href={project.demo.url} target="_blank" rel="noopener">
-          {project.demo.label}
-        </a>
-        {project.demo.description && <p>{project.demo.description}</p>}
-      </section>
-    )
-  }
-
   <section class="skills-section">
     <h2>Description</h2>
     <p set:html={textToHtmlBreaks(project.description)} />
@@ -98,6 +87,17 @@ if (!project) {
       )
     }
   </section>
+
+  {
+    project.demo && (
+      <section class="skills-section">
+        <a class="btn" href={project.demo.url} target="_blank" rel="noopener">
+          {project.demo.label}
+        </a>
+        {project.demo.description && <p>{project.demo.description}</p>}
+      </section>
+    )
+  }
 
   {
     (project.repositories?.length ?? 0) > 0 && (

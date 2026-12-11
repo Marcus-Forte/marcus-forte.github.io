@@ -47,19 +47,25 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
 }
 
 .site-title {
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--accent-dark);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
+/* When the links don't fit, scroll them inside the header instead of widening the page */
 nav ul {
   list-style: none;
   display: flex;
   flex-wrap: nowrap;
   gap: 1rem;
+  min-width: 0;
+  overflow-x: auto;
 }
 
 nav a {
@@ -86,6 +92,136 @@ button.nav-export {
 }
 .nav-export:hover {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+/* PDF export: theme picker dialog */
+.export-dialog {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgb(1 4 9 / 0.6);
+  color: var(--text);
+  margin: auto;
+  max-width: 22rem;
+  padding: 1.5rem;
+  width: calc(100% - 2rem);
+}
+
+.export-dialog::backdrop {
+  backdrop-filter: blur(2px);
+  background: rgb(1 4 9 / 0.65);
+}
+
+.export-dialog h2 {
+  color: var(--accent-dark);
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.export-dialog p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.1rem;
+}
+
+.export-themes {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr 1fr;
+}
+
+.export-theme {
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  font-weight: 600;
+  gap: 0.6rem;
+  padding: 1rem 0.75rem 0.8rem;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.export-theme:hover,
+.export-theme:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+/* Miniature page: a heading bar and three text lines */
+.export-preview {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  height: 84px;
+  padding: 10px 8px;
+  width: 64px;
+}
+
+.export-preview i {
+  border-radius: 2px;
+  display: block;
+  height: 4px;
+}
+
+.export-preview i:first-child {
+  height: 7px;
+  margin-bottom: 3px;
+  width: 70%;
+}
+
+.export-preview i:last-child {
+  width: 60%;
+}
+
+.export-theme--dark .export-preview {
+  background: #0d1117;
+}
+
+.export-theme--dark .export-preview i {
+  background: #484f58;
+}
+
+.export-theme--dark .export-preview i:first-child {
+  background: #58a6ff;
+}
+
+.export-theme--light .export-preview {
+  background: #fff;
+  border-color: #d0d7de;
+}
+
+.export-theme--light .export-preview i {
+  background: #d0d7de;
+}
+
+.export-theme--light .export-preview i:first-child {
+  background: #0969da;
+}
+
+.export-cancel {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  font-size: 0.9rem;
+  margin: 1rem auto 0;
+  padding: 0.25rem 0.75rem;
+}
+
+.export-cancel:hover {
+  color: var(--text);
 }
 
 main {
@@ -453,6 +589,110 @@ h3 {
   min-height: 96px;
 }
 
+/* Projects section: main timeline, plus an independent "Side Quests" timeline.
+   Stacked by default; side by side once the side column fits in the right margin. */
+.projects-layout {
+  display: grid;
+  grid-template-areas: "main-head" "legend" "main" "side-head" "side";
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.projects-main-head {
+  grid-area: main-head;
+}
+
+.projects-layout > .timeline-legend {
+  grid-area: legend;
+}
+
+.projects-main {
+  grid-area: main;
+}
+
+.side-quests-head {
+  grid-area: side-head;
+  margin-top: 3rem;
+}
+
+.side-quests {
+  grid-area: side;
+}
+
+/* 860px content + 2 * (14rem side column + 2rem gap) */
+@media (min-width: 1360px) {
+  .projects-layout--with-side {
+    --side-w: 14rem;
+    --side-gap: 2rem;
+    align-items: start;
+    column-gap: var(--side-gap);
+    grid-template-areas: "main-head side-head" "legend ." "main side";
+    grid-template-columns: minmax(0, 1fr) var(--side-w);
+    /* Hang the side column into the right margin so the main column keeps its width */
+    margin-right: calc(-1 * (var(--side-w) + var(--side-gap)));
+  }
+
+  /* Bottom-align both headings so the titles line up whether or not they have an eyebrow */
+  .projects-main-head,
+  .side-quests-head {
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
+.project-card.project-card--secondary {
+  background: transparent;
+  border-style: dashed;
+  padding: 0.7rem 0.85rem;
+}
+
+.project-card.project-card--secondary .card-period,
+.project-card.project-card--secondary .company-badge,
+.project-card.project-card--secondary h3 {
+  padding-right: 0;
+}
+
+.project-card.project-card--secondary .card-period {
+  padding-right: 36px;
+}
+
+.project-card.project-card--secondary .card-period {
+  font-size: 0.68rem;
+  margin-bottom: 0.2rem;
+}
+
+.project-card.project-card--secondary .company-badge {
+  font-size: 0.66rem;
+  margin-bottom: 0.2rem;
+}
+
+.project-card.project-card--secondary h3 {
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.project-card.project-card--secondary p:not(.card-period):not(.company-badge) {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-bottom: 0;
+}
+
+.project-card.project-card--secondary .project-name + p {
+  margin-top: 0.3rem;
+}
+
+.project-card.project-card--secondary .project-link {
+  font-size: 0.72rem;
+  margin-top: 0.35rem;
+}
+
+.project-card.project-card--secondary .project-logo {
+  height: 28px;
+  padding: 2px;
+  right: 0.6rem;
+  top: 0.6rem;
+  width: 28px;
+}
+
 .project-card .company-badge,
 .page-intro .company-badge {
   color: var(--company);
@@ -467,7 +707,8 @@ h3 {
   font-size: 0.95rem;
 }
 
-.project-role {
+.project-role,
+.project-name {
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 600;
@@ -582,6 +823,13 @@ h3 {
 
 .page-intro .subtitle {
   max-width: 42rem;
+}
+
+/* Project name under the role heading on detail pages */
+.page-intro .project-name {
+  font-size: 1.6rem;
+  line-height: 1.3;
+  margin-bottom: 1rem;
 }
 
 .publication-section {
@@ -915,12 +1163,10 @@ footer {
 
   nav ul {
     gap: 0.75rem;
-    overflow-x: auto;
   }
 
   nav {
     align-items: flex-start;
-    gap: 1rem;
   }
 
   nav a {

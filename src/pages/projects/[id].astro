@@ -53,7 +53,7 @@ if (!project) {
   <section class="page-intro">
     <p class="eyebrow">Project Detail</p>
     <div class="project-title-row">
-      <h1>{project.title}</h1>
+      <h1>{project.role ?? project.title}</h1>
       {
         project.logo && (
           <img
@@ -65,7 +65,7 @@ if (!project) {
         )
       }
     </div>
-    <p class="project-role">{project.role}</p>
+    {project.role && <p class="project-name">{project.title}</p>}
     <p class="company-badge">{project.company}</p>
     <p class="subtitle">{project.period}</p>
   </section>

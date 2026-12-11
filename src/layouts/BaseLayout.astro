@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { cv } from "../data/marcus";
+import marcusPhoto from "../marcus.png";
 import type { SkillKind } from "../data/icv";
 
 interface Props {
@@ -19,6 +20,7 @@ const skillKinds: SkillKind[] = ["Design", "Technology", "People", "Technique"];
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
   <body>
@@ -26,7 +28,7 @@ const skillKinds: SkillKind[] = ["Design", "Technology", "People", "Technique"];
       <nav>
         <a href="/" class="site-title">Marcus Forte</a>
         <ul>
-          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#projects">Professional Experience</a></li>
           <li><a href="/education">Education</a></li>
           <li><a href="/skills">Skills</a></li>
           <li><a href="/milestones">Additional Milestones</a></li>
@@ -42,13 +44,31 @@ const skillKinds: SkillKind[] = ["Design", "Technology", "People", "Technique"];
       <slot />
     </main>
 
+    <dialog class="export-dialog" data-export-dialog aria-labelledby="export-dialog-title">
+      <form method="dialog">
+        <h2 id="export-dialog-title">Export CV as PDF</h2>
+        <p>Choose a theme for the PDF.</p>
+        <div class="export-themes">
+          <button class="export-theme export-theme--dark" value="dark" autofocus>
+            <span class="export-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            Dark
+          </button>
+          <button class="export-theme export-theme--light" value="light">
+            <span class="export-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            Light
+          </button>
+        </div>
+        <button class="export-cancel" value="cancel">Cancel</button>
+      </form>
+    </dialog>
+
     <footer>
       <p>&copy; {new Date().getFullYear()} Marcus Forte</p>
     </footer>
   </body>
 </html>
 
-<div id="pdf-cv-data" data-json={encodeURIComponent(JSON.stringify({ cv, skillKinds }))} hidden></div>
+<div id="pdf-cv-data" data-json={encodeURIComponent(JSON.stringify({ cv, skillKinds, photoUrl: marcusPhoto.src }))} hidden></div>
 
 <script>
   import "../scripts/pdf-export";

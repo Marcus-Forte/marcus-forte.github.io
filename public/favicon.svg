@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- An "M" drawn as the home page's git-graph timeline: three lanes in the site's lane colours,
+       commit dots knocked out of the background like .lane-dot, on the site's dark background. -->
+  <rect width="64" height="64" rx="14" fill="#0d1117"/>
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 51V15" stroke="#58a6ff"/>
+    <path d="M14 15L32 40L50 15" stroke="#d29922"/>
+    <path d="M50 15V51" stroke="#3fb950"/>
+  </g>
+  <g stroke="#0d1117" stroke-width="2.5">
+    <circle cx="14" cy="15" r="7" fill="#58a6ff"/>
+    <circle cx="32" cy="40" r="7" fill="#d29922"/>
+    <circle cx="50" cy="15" r="7" fill="#3fb950"/>
+  </g>
+</svg>

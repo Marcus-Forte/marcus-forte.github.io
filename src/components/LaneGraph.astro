@@ -1,0 +1,23 @@
+---
+import type { LaneCell } from "../utils/timeline";
+
+interface Props {
+  cells: (LaneCell | null)[];
+}
+
+const { cells } = Astro.props;
+---
+
+<div class="lane-graph" aria-hidden="true">
+  {
+    cells.map((cell, lane) => (
+      <span class={`lane lane-c${lane % 4}`}>
+        {cell && (
+          <span class={`lane-cell lane-${cell.kind}${cell.up ? " lane-up" : ""}${cell.down ? " lane-down" : ""}`}>
+            <i class="lane-dot" />
+          </span>
+        )}
+      </span>
+    ))
+  }
+</div>

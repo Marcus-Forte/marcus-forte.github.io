@@ -1,12 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import LaneGraph from "../components/LaneGraph.astro";
 import { cv } from "../data/marcus";
 import marcusPhoto from "../marcus.png";
 import { textToHtmlBreaks } from "../utils/text";
 import { buildTimeline } from "../utils/timeline";
 
 const skillsById = new Map(cv.skills.map((skill) => [skill.id, skill]));
-const timeline = buildTimeline(cv.projects);
+const mainProjects = cv.projects.filter((project) => !project.secondary);
+const sideQuests = cv.projects.filter((project) => project.secondary);
+const timeline = buildTimeline(mainProjects);
+const sideTimeline = buildTimeline(sideQuests);
 ---
 
 <BaseLayout
@@ -19,7 +23,7 @@ const timeline = buildTimeline(cv.projects);
         <p class="eyebrow">Eindhoven, Netherlands</p>
         <h1>Marcus Forte</h1>
         <p class="subtitle">Software Architect</p>
-        <a href="#projects" class="btn">View Projects</a>
+        <a href="#projects" class="btn">View Professional Experience</a>
       </div>
       <img src={marcusPhoto.src} alt="Portrait of Marcus Forte" class="hero-photo" />
     </div>
@@ -31,69 +35,87 @@ const timeline = buildTimeline(cv.projects);
   </section>
 
   <section id="projects">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">Professional Experience</p>
-        <h2>Projects</h2>
+    <div class:list={["projects-layout", { "projects-layout--with-side": sideQuests.length > 0 }]}>
+      <div class="section-heading projects-main-head">
+        <h2>Professional Experience</h2>
+        <span class="item-count">{mainProjects.length} projects</span>
       </div>
-      <span class="item-count">{cv.projects.length} projects</span>
-    </div>
-    <p class="timeline-legend">
-      <span class="legend-dot legend-present"></span> Ongoing
-      <span class="legend-dot"></span> Started
-      <span class="legend-dot legend-end"></span> Ended
-    </p>
-    <ol class="project-timeline" style={`--lanes: ${timeline.lanes}`}>
-      {
-        timeline.rows.map(({ item: project, cells }) => (
-          <li class="project-row">
-            <div class="lane-graph" aria-hidden="true">
-              {cells.map((cell, lane) => (
-                <span class={`lane lane-c${lane % 4}`}>
-                  {cell && (
-                    <span
-                      class={`lane-cell lane-${cell.kind}${cell.up ? " lane-up" : ""}${cell.down ? " lane-down" : ""}`}
-                    >
-                      <i class="lane-dot" />
-                    </span>
+      <p class="timeline-legend">
+        <span class="legend-dot legend-present"></span> Ongoing
+        <span class="legend-dot"></span> Started
+        <span class="legend-dot legend-end"></span> Ended
+      </p>
+      <ol class="project-timeline projects-main" style={`--lanes: ${timeline.lanes}`}>
+        {
+          timeline.rows.map(({ item: project, cells }) => (
+            <li class="project-row">
+              <LaneGraph cells={cells} />
+              <a href={`/projects/${project.id}`} class="project-card-link">
+                <article class="card project-card">
+                  <p class="card-period">{project.period}</p>
+                  <p class="company-badge">{project.company}</p>
+                  <div class="project-title-row">
+                    <h3>{project.role ?? project.title}</h3>
+                    {project.logo && (
+                      <img src={project.logo} alt={`${project.company} logo`} class="project-logo" loading="lazy" />
+                    )}
+                  </div>
+                  {project.role && <p class="project-name">{project.title}</p>}
+                  <p set:html={textToHtmlBreaks(project.description)} />
+                  {(project.responsabilities?.length ?? 0) > 0 && (
+                    <>
+                      <p class="project-responsabilities-title">Responsabilities</p>
+                      <ul class="project-responsabilities" aria-label="Key responsibilities">
+                        {project.responsabilities?.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </>
                   )}
-                </span>
-              ))}
-            </div>
-          <a href={`/projects/${project.id}`} class="project-card-link">
-            <article class="card project-card">
-              <p class="card-period">{project.period}</p>
-              <p class="company-badge">{project.company}</p>
-              <div class="project-title-row">
-                <h3>{project.title}</h3>
-                {project.logo && (
-                  <img src={project.logo} alt={`${project.company} logo`} class="project-logo" loading="lazy" />
-                )}
-              </div>
-              <p class="project-role">{project.role}</p>
-              <p set:html={textToHtmlBreaks(project.description)} />
-              {(project.responsabilities?.length ?? 0) > 0 && (
-                <>
-                  <p class="project-responsabilities-title">Responsabilities</p>
-                  <ul class="project-responsabilities" aria-label="Key responsibilities">
-                    {project.responsabilities?.map((item) => (
-                      <li>{item}</li>
-                    ))}
+                  <ul class="skill-tags" aria-label="Skills used">
+                    {project.skills.map((skillId) => {
+                      const skill = skillsById.get(skillId);
+                      return <li>{skill?.name ?? skillId}</li>;
+                    })}
                   </ul>
-                </>
-              )}
-              <ul class="skill-tags" aria-label="Skills used">
-                {project.skills.map((skillId) => {
-                  const skill = skillsById.get(skillId);
-                  return <li>{skill?.name ?? skillId}</li>;
-                })}
-              </ul>
-              <span class="project-link">View Project Details</span>
-            </article>
-          </a>
-          </li>
-        ))
+                  <span class="project-link">View Project Details</span>
+                </article>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      {
+        sideQuests.length > 0 && (
+          <>
+            <div class="section-heading side-quests-head">
+              <div>
+                <p class="eyebrow">Side Quests</p>
+              </div>
+            </div>
+            <ol class="project-timeline side-quests" style={`--lanes: ${sideTimeline.lanes}`}>
+              {sideTimeline.rows.map(({ item: quest, cells }) => (
+                <li class="project-row">
+                  <LaneGraph cells={cells} />
+                  <a href={`/projects/${quest.id}`} class="project-card-link">
+                    <article class="card project-card project-card--secondary">
+                      {quest.logo && (
+                        <img src={quest.logo} alt={`${quest.company} logo`} class="project-logo" loading="lazy" />
+                      )}
+                      <p class="card-period">{quest.period}</p>
+                      <p class="company-badge">{quest.company}</p>
+                      <h3>{quest.role ?? quest.title}</h3>
+                      {quest.role && <p class="project-name">{quest.title}</p>}
+                      {quest.summary && <p>{quest.summary}</p>}
+                      <span class="project-link">Details</span>
+                    </article>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </>
+        )
       }
-    </ol>
+    </div>
   </section>
 </BaseLayout>

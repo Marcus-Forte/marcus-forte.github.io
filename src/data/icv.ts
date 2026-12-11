@@ -28,6 +28,10 @@ export interface Project<TSkillId extends string = string> {
   period?: string;
   role?: string;
   description: string;
+  /** Side track next to the main job: shown as a compact card on the home page. */
+  secondary?: boolean;
+  /** One-line summary for the compact card; falls back to the role. */
+  summary?: string;
   responsabilities?: string[];
   repositories?: Repository[];
   skills: TSkillId[];

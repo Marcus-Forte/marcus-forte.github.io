@@ -63,6 +63,43 @@ export type MarcusSkillId = (typeof skills)[number]["id"];
 
 const projects: CurriculumVitae<MarcusSkillId>["projects"] = [
   {
+    id: "phd-adaptive-sensor-fusion",
+    company: "Federal University of Ceará (UFC)",
+    title: "Adaptive Sensor Fusion",
+    period: "11/2026 - Current",
+    role: "PhD Researcher",
+    secondary: true,
+    summary:
+      "Helping robots and autonomous vehicles know where they are, by letting them decide in real time which of their sensors to trust.",
+    description:
+      "Mobile robots and autonomous vehicles move between environments where each sensor fails in its own way: GNSS is blocked indoors and suffers multipath near buildings, LiDAR registration degenerates in corridors, tunnels and open spaces, cameras struggle in poor lighting, and wheel odometry drifts when the wheels slip. Existing methods pick sensors with heuristic thresholds or switching rules that sit outside the estimation problem. <br />" +
+      "This research makes sensor selection part of the optimization itself. A multi-sensor Moving Horizon Estimator (a sliding-window factor graph on SO(3)) fuses IMU preintegration, LiDAR point-to-plane registration, non-holonomic wheel odometry, GNSS and camera reprojection residuals asynchronously. Each sensor's weight is recomputed in real time by a small convex problem that maximizes D-optimal information (log det of the Gauss-Newton information matrix) and penalizes statistical inconsistency (normalized innovation, χ² tests, and physical quality indicators, optionally learned from data). As a result, sensors that complement each other keep their weight: in a corridor, for example, odometry constrains exactly the direction LiDAR cannot see. When no sensor combination gives a well-conditioned estimate, the navigation stack is told to stop safely. <br />" +
+      "The work extends my own embedded C++ LiDAR-inertial odometry into an open, modular framework, validated on public degradation datasets, a laboratory robot and an instrumented industrial electric vehicle against LIO-SAM, FAST-LIO2 and recent multi-sensor methods.",
+    responsabilities: [
+      "Formulating a multi-sensor MHE on manifolds fusing IMU, odometry, LiDAR, GNSS and camera",
+      "Defining per-sensor reliability indicators: localizability, χ² consistency and physical quality metrics",
+      "Developing real-time convex sensor selection, including directional weights and a learned inconsistency penalty",
+      "Building an open, modular, containerized fusion framework: plug-in sensor modules, gRPC decoupling, record and replay, live visualization of the estimated trajectory and of each sensor's weight",
+      "Validating in real time on embedded computers (ATE, RPE, covariance consistency, failure rate), with RTK GNSS and total-station ground truth",
+      "Publishing in control and robotics journals and conferences, and releasing the software and a labeled degradation dataset",
+    ],
+    skills: [
+      "sensor-fusion",
+      "slam",
+      "mobile-robotics",
+      "control-systems",
+      "point-cloud-processing",
+      "mems-lidar-sensors",
+      "computer-vision",
+      "cpp",
+      "data-definitions",
+      "docker",
+      "embedded-linux",
+      "latex",
+    ],
+    logo: "/ufc.png",
+  },
+  {
     id: "spo4x",
     company: "Vanderlande (via Sioux Technologies)",
     title: "SPO4x",
@@ -404,6 +441,13 @@ Has a deep appreciation for applied cyber-physical software, high performance co
    `,
   skillsSummary: "Software architecture, embedded systems, robotics, and industrial software delivery.",
   educations: [
+    {
+      period: "11/2026 - Current",
+      institution: "Federal University of Ceará",
+      degree: "Doctor's degree (PhD)",
+      course:
+        "Electrical Engineering, focused on Automation, Control and Robotics, paired with an R&D project. Research: adaptive optimization-based sensor fusion for mobile robots and autonomous vehicles in adverse environments.",
+    },
     // {
     //   period: "08/2018 - 01/2022",
     //   institution: "Federal University of Ceará",

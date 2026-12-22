@@ -1,0 +1,12 @@
+---
+import { cv } from "../../data/marcus";
+---
+
+<section id="milestones">
+  <p class="eyebrow">Beyond the Work</p>
+  <h2>Additional Milestones</h2>
+  <p class="subtitle">Community, innovation, and knowledge-sharing highlights.</p>
+  <ul class="milestone-list">
+    {cv.milestones.map((milestone) => <li>{milestone}</li>)}
+  </ul>
+</section>

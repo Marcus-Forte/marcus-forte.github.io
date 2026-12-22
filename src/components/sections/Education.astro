@@ -1,0 +1,30 @@
+---
+import { cv } from "../../data/marcus";
+---
+
+<section id="education">
+  <p class="eyebrow">Academic Background</p>
+  <h2>Education</h2>
+  <p class="subtitle">Engineering, automation, control, robotics, and nanoelectronics.</p>
+
+  <ol class="timeline">
+    {
+      cv.educations.map((education) => (
+        <li>
+          <p class="card-period">{education.period}</p>
+          <h3 class="education-degree">{education.degree}</h3>
+          <h4 class="education-institution">{education.institution}</h4>
+          <p>{education.course}</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="subsection">
+    <p class="eyebrow">Professional Development</p>
+    <h3>Courses & Trainings</h3>
+    <ul class="qualification-list">
+      {cv.qualifications.map((qualification) => <li>{qualification}</li>)}
+    </ul>
+  </div>
+</section>

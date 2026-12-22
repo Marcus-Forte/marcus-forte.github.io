@@ -1,6 +1,5 @@
 ---
-import { cv } from "../data/marcus";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { cv } from "../../data/marcus";
 
 const publicationCategories = [
   { category: "Journal article", title: "Journal Articles" },
@@ -8,31 +7,26 @@ const publicationCategories = [
 ] as const;
 ---
 
-<BaseLayout
-  title="Publications | Marcus Forte"
-  description="Journal articles and conference papers by Marcus Forte."
->
-  <section class="page-intro">
-    <p class="eyebrow">Research & Publications</p>
-    <h1>Publications</h1>
-    <p class="subtitle">{cv.publications.length} journal articles and conference papers.</p>
-  </section>
+<section id="publications">
+  <p class="eyebrow">Research & Publications</p>
+  <h2>Publications</h2>
+  <p class="subtitle">{cv.publications.length} journal articles and conference papers.</p>
 
   {
     publicationCategories.map(({ category, title }) => {
       const publications = cv.publications.filter((publication) => publication.category === category);
 
       return (
-        <section class="publication-section">
+        <div class="subsection">
           <div class="section-heading">
-            <h2>{title}</h2>
+            <h3>{title}</h3>
             <span class="item-count">{publications.length}</span>
           </div>
           <ol class="publication-list">
             {publications.map((publication) => (
               <li class="publication-item">
                 <p class="card-period">{publication.year}</p>
-                <h3>{publication.title}</h3>
+                <h4>{publication.title}</h4>
                 <p class="publication-authors">{publication.authors}</p>
                 <p class="publication-venue">
                   {publication.venue}, {publication.year}
@@ -41,8 +35,8 @@ const publicationCategories = [
               </li>
             ))}
           </ol>
-        </section>
+        </div>
       );
     })
   }
-</BaseLayout>
+</section>

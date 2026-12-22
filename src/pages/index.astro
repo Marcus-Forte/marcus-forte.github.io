@@ -1,6 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LaneGraph from "../components/LaneGraph.astro";
+import Contact from "../components/sections/Contact.astro";
+import Education from "../components/sections/Education.astro";
+import Milestones from "../components/sections/Milestones.astro";
+import PersonalProjects from "../components/sections/PersonalProjects.astro";
+import Publications from "../components/sections/Publications.astro";
+import Skills from "../components/sections/Skills.astro";
 import { cv } from "../data/marcus";
 import marcusPhoto from "../marcus.png";
 import { textToHtmlBreaks } from "../utils/text";
@@ -118,4 +124,11 @@ const sideTimeline = buildTimeline(sideQuests);
       }
     </div>
   </section>
+
+  <Education />
+  <Skills />
+  <Milestones />
+  <Publications />
+  <PersonalProjects />
+  <Contact />
 </BaseLayout>

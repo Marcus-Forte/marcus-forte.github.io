@@ -1,27 +1,19 @@
 ---
-import { cv } from "../data/marcus";
-import type { SkillKind } from "../data/icv";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { cv } from "../../data/marcus";
+import type { SkillKind } from "../../data/icv";
 
 const skillKinds: SkillKind[] = ["Design", "Technology", "People", "Technique"];
 ---
 
-<BaseLayout
-  title="Skills | Marcus Forte"
-  description="Technical skills and languages of Marcus Forte."
->
-  <section class="page-intro">
-    <p class="eyebrow">Capabilities</p>
-    <h1>Skills</h1>
-    <p class="subtitle">{cv.skillsSummary}</p>
-  </section>
-
-  <p class="eyebrow">Technical & Professional</p>
+<section id="skills">
+  <p class="eyebrow">Capabilities</p>
+  <h2>Skills</h2>
+  <p class="subtitle">{cv.skillsSummary}</p>
 
   {
     skillKinds.map((kind) => (
-      <section class="skills-section skill-kind-section">
-        <h2>{kind}</h2>
+      <div class="subsection">
+        <h3>{kind}</h3>
         <div class="language-list">
           {cv.skills
             .filter((skill) => skill.kind === kind)
@@ -36,13 +28,12 @@ const skillKinds: SkillKind[] = ["Design", "Technology", "People", "Technique"];
               </div>
             ))}
         </div>
-      </section>
+      </div>
     ))
   }
 
-  <section class="skills-section">
-    <p class="eyebrow">Languages</p>
-    <h2>Language Proficiency</h2>
+  <div class="subsection">
+    <h3>Languages</h3>
     <div class="language-list">
       {
         cv.languages.map((language) => (
@@ -57,5 +48,5 @@ const skillKinds: SkillKind[] = ["Design", "Technology", "People", "Technique"];
         ))
       }
     </div>
-  </section>
-</BaseLayout>
+  </div>
+</section>

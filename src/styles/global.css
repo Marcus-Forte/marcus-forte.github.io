@@ -25,6 +25,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -237,6 +243,22 @@ section {
 
 section:last-child {
   border-bottom: none;
+}
+
+/* Nav targets: stop just below the sticky header */
+section[id] {
+  scroll-margin-top: 3.5rem;
+}
+
+/* Titled group inside a landing-page section */
+.subsection {
+  margin-top: 3rem;
+}
+
+.subsection h3 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
 }
 
 h1 {
@@ -514,6 +536,7 @@ h3 {
 }
 
 .section-heading h2,
+.subsection .section-heading h3,
 .skills-section h2 {
   margin-bottom: 0;
 }
@@ -832,10 +855,6 @@ h3 {
   margin-bottom: 1rem;
 }
 
-.publication-section {
-  padding-top: 2rem;
-}
-
 .publication-list {
   display: grid;
   gap: 1.5rem;
@@ -847,8 +866,10 @@ h3 {
   padding-left: 1rem;
 }
 
-.publication-item h3 {
+.publication-item h4 {
   color: var(--accent-dark);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
 }
 
 .publication-authors,
@@ -890,10 +911,6 @@ h3 {
   gap: 0.55rem;
 }
 
-.timeline-section {
-  padding-top: 2rem;
-}
-
 .timeline {
   border-left: 1px solid var(--border);
   display: grid;
@@ -917,11 +934,6 @@ h3 {
   position: absolute;
   top: -0.05rem;
   width: 1.1rem;
-}
-
-.timeline h2 {
-  font-size: 1.35rem;
-  margin-bottom: 0.5rem;
 }
 
 .education-degree {
